@@ -1,0 +1,70 @@
+﻿@model IEnumerable<web_quan_ly_ban_sach_truyen.Models.Order>
+
+@{
+    ViewData["Title"] = "Quản lý Đơn hàng";
+}
+
+<div class="container mt-4">
+    <h3 class="mb-3">Danh Sách Đơn Hàng Khách Đặt</h3>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Khách hàng</th>
+                        <th>Địa chỉ / SĐT</th>
+                        <th>Sách đã đặt</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Cập nhật</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">#@item.OrderId</td>
+                            <td>
+                                <div class="fw-semibold">@item.CustomerName</div>
+                                <small class="text-muted">@item.UserEmail</small>
+                            </td>
+                            <td>
+                                <div>@item.ShippingAddress</div>
+                                <small class="text-muted">SĐT: @item.Phone</small>
+                            </td>
+                            <td class="small">
+                                @if (item.OrderDetails != null)
+                                {
+                                    @foreach (var d in item.OrderDetails)
+                                    {
+                                        <div>- @d.Book?.Title (x@d.Quantity)</div>
+                                    }
+                                }
+                            </td>
+                            <td class="text-danger fw-bold text-nowrap">@item.TotalAmount.ToString("N0") đ</td>
+                            <td>
+                                <span class="badge @(item.Status == "Đã giao" ? "bg-success" : item.Status == "Đã hủy" ? "bg-danger" : "bg-warning text-dark")">
+                                    @item.Status
+                                </span>
+                            </td>
+                            <td class="text-end">
+                                <form asp-action="UpdateStatus" method="post" class="d-inline-flex gap-1">
+                                    <input type="hidden" name="orderId" value="@item.OrderId" />
+                                    <select name="status" class="form-select form-select-sm">
+                                        <option value="Chờ xác nhận" selected="@(item.Status == "Chờ xác nhận")">Chờ xác nhận</option>
+                                        <option value="Đang giao" selected="@(item.Status == "Đang giao")">Đang giao</option>
+                                        <option value="Đã giao" selected="@(item.Status == "Đã giao")">Đã giao</option>
+                                        <option value="Đã hủy" selected="@(item.Status == "Đã hủy")">Đã hủy</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

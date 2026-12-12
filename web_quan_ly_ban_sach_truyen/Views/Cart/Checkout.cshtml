@@ -1,0 +1,75 @@
+﻿@model web_quan_ly_ban_sach_truyen.Models.Order
+
+@{
+    ViewData["Title"] = "Xác nhận đặt hàng";
+    var cart = ViewBag.Cart as List<web_quan_ly_ban_sach_truyen.Models.CartItem> ?? new List<web_quan_ly_ban_sach_truyen.Models.CartItem>();
+}
+
+<div class="container mt-4">
+    <h3 class="mb-3">Thông Tin Giao Hàng</h3>
+
+    <div class="row g-4">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form asp-action="Checkout" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="UserEmail" class="form-label fw-semibold"></label>
+                            <input asp-for="UserEmail" class="form-control bg-light" readonly />
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CustomerName" class="form-label fw-semibold"></label>
+                            <input asp-for="CustomerName" class="form-control" placeholder="Nhập họ tên người nhận..." />
+                            <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Phone" class="form-label fw-semibold"></label>
+                            <input asp-for="Phone" class="form-control" placeholder="Nhập số điện thoại..." />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ShippingAddress" class="form-label fw-semibold"></label>
+                            <textarea asp-for="ShippingAddress" class="form-control" rows="2" placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố..."></textarea>
+                            <span asp-validation-for="ShippingAddress" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Quay lại giỏ hàng</a>
+                            <button type="submit" class="btn btn-success px-4">Xác nhận đặt hàng</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light fw-bold">Chi tiết đơn hàng</div>
+                <div class="card-body">
+                    @foreach (var item in cart)
+                    {
+                        <div class="d-flex justify-content-between border-bottom py-2 small">
+                            <span>@item.Title <strong>(x@item.Quantity)</strong></span>
+                            <span class="text-nowrap">@item.Total.ToString("N0") đ</span>
+                        </div>
+                    }
+                    <div class="d-flex justify-content-between pt-3 fs-5 fw-bold">
+                        <span>Tổng thanh toán:</span>
+                        <span class="text-danger">@(((decimal)ViewBag.TotalAmount).ToString("N0")) đ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

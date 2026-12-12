@@ -1,0 +1,44 @@
+﻿@model web_quan_ly_ban_sach_truyen.Models.Category
+
+@{
+    ViewData["Title"] = "Xóa Thể loại";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white py-3">
+                    <h4 class="mb-0">Xác nhận xóa Thể loại</h4>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.ErrorMessage != null)
+                    {
+                        <div class="alert alert-danger">
+                            @ViewBag.ErrorMessage
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-danger fw-semibold">Bạn có chắc chắn muốn xóa thể loại này không?</p>
+                    }
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.CategoryName)</dt>
+                        <dd class="col-sm-8 fw-semibold">@Html.DisplayFor(model => model.CategoryName)</dd>
+
+                        <dt class="col-sm-4 text-muted">@Html.DisplayNameFor(model => model.CategoryDescription)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.CategoryDescription)</dd>
+                    </dl>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-end gap-2">
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="CategoryId" />
+                        <a asp-action="Index" class="btn btn-secondary">Hủy bỏ</a>
+                        <input type="submit" value="Xác nhận xóa" class="btn btn-danger" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
