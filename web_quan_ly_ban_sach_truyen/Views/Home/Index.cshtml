@@ -93,21 +93,10 @@
                                 </div>
 
                                 <div class="d-flex gap-2">
-                                    <a asp-controller="Book" asp-action="Details" asp-route-id="@item.BookId" asp-route-fromHome="true" class="btn btn-outline-primary btn-sm w-50 text-nowrap">
+                                    <a asp-controller="Book" asp-action="Details" asp-route-id="@item.BookId" asp-route-fromHome="true" class="btn btn-outline-primary btn-sm w-100 text-nowrap">
                                         Xem chi tiết
                                     </a>
 
-                                    @if (item.Stock > 0)
-                                    {
-                                        <form asp-controller="Cart" asp-action="AddToCart" method="post" class="w-50">
-                                            <input type="hidden" name="bookId" value="@item.BookId" />
-                                            <button type="submit" class="btn btn-primary btn-sm w-100 text-nowrap">Đặt hàng</button>
-                                        </form>
-                                    }
-                                    else
-                                    {
-                                        <button type="button" class="btn btn-secondary btn-sm w-50 text-nowrap" disabled>Hết hàng</button>
-                                    }
                                 </div>
                             </div>
                         </div>
