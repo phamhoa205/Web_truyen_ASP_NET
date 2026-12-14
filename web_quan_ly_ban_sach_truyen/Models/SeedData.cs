@@ -39,6 +39,20 @@ namespace web_quan_ly_ban_sach_truyen.Models
                 }
             }
 
+            // 2.1. Tạo tài khoản người dùng thường user@gmail.com
+            var normalEmail = "user@gmail.com";
+            var normalUser = await userManager.FindByEmailAsync(normalEmail);
+            if (normalUser == null)
+            {
+                normalUser = new IdentityUser
+                {
+                    UserName = normalEmail,
+                    Email = normalEmail,
+                    EmailConfirmed = true
+                };
+                await userManager.CreateAsync(normalUser, "User@123");
+            }
+
             // 3. Đọc file seed-data.sql và nạp 50 thể loại + 100 sách vào SQLite nếu bảng đang trống
             if (!await context.Category.AnyAsync())
             {
